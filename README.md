@@ -102,3 +102,7 @@ uv run --project . python 05_render_video.py      # 動画
 建物・道路・橋・水面の形状とテクスチャは、国土交通省 [Project PLATEAU](https://www.mlit.go.jp/plateau/) の「3D 都市モデル(Project PLATEAU)千代田区(2025 年度)」を加工して使っています。リリースに添付した `otemachi.glb` と動画も、このデータを加工したものです。PLATEAU のデータは [PLATEAU のサイトポリシー](https://www.mlit.go.jp/plateau/site-policy/)に従って利用してください。
 
 CityGML は [PLATEAU VIEW の API](https://docs.plateauview.mlit.go.jp/api/rest/)(メッシュコード 53394610、53394611、53394620、53394621、53394630、53394631 の bldg・tran・brid と、533946 の wtr)から取得しました。
+
+## ライセンス
+
+このリポジトリのコードとドキュメントは [MIT ライセンス](LICENSE)です。PLATEAU のデータを加工した 3D モデル、画像、動画には、上の「データの出典」の条件が適用されます。
