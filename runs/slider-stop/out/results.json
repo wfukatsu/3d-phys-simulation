@@ -1,0 +1,120 @@
+{
+  "results": {
+    "analysis": "rigid",
+    "bodies": [
+      "Carriage"
+    ],
+    "mass": {
+      "Carriage": 0.19439999999999966
+    },
+    "duration": 1.0,
+    "dt": 0.0005,
+    "first_contact_time": null,
+    "first_joint_limit_time": 0.2480000000000002,
+    "max_penetration": 0.0,
+    "rest_penetration": 0.0,
+    "smallest_part_size": 0.030000001192093017,
+    "contact_solref": [
+      0.002,
+      1.0
+    ],
+    "max_speed": 2.427145874999974,
+    "at_rest": true,
+    "final_speed": 2.0031932932226587e-13,
+    "final_angular_speed": 0.0,
+    "final_com": {
+      "Carriage": [
+        -1.5707097135067287e-34,
+        -7.073847680456122e-19,
+        0.01499562948395001
+      ]
+    },
+    "energy_drift_before_contact": 0.0019224147222374405,
+    "warnings": [
+      "ジョイント 'slide' が可動範囲 [-300, 0] mm の端に当たりました(最初は t = 0.248 s)。それ以降の動きはストッパーでの跳ね返りを含むので、自由振動の周期は報告していません。ストッパーの跳ね返り方は現実の部品とは一致しません"
+    ],
+    "final_z_Carriage": 0.01499562948395001,
+    "joint_overshoot_slide": 0.0009660884999984076,
+    "joint_final_slide": -0.30000437051605017,
+    "joint_period_slide": null,
+    "joints": {
+      "slide": {
+        "final": -0.30000437051605017,
+        "min": -0.3009660884999984,
+        "max": 0.0,
+        "unit": "m",
+        "range": [
+          -0.3,
+          0.0
+        ],
+        "hit_limit": true,
+        "overshoot": 0.0009660884999984076,
+        "overshoot_end": 4.3705160501783524e-06
+      }
+    },
+    "video": "motion.mp4"
+  },
+  "verification": [
+    {
+      "name": "接触・ストッパー前のエネルギー保存(数値積分の誤差)",
+      "value": "1.9e-03",
+      "criterion": "< 1e-2",
+      "pass": true
+    },
+    {
+      "name": "終了時のめり込み",
+      "value": "0.000 mm",
+      "criterion": "< 0.1 mm",
+      "pass": true
+    },
+    {
+      "name": "衝突時の最大めり込み(最小部品寸法比)",
+      "value": "0.00 mm = 0.0 %",
+      "criterion": "< 10 %",
+      "pass": true
+    },
+    {
+      "name": "ジョイント 'slide' の可動範囲の超過(終了時)",
+      "value": "0.004 mm",
+      "criterion": "< 0.5 mm",
+      "pass": true
+    },
+    {
+      "name": "ジョイント 'slide' の可動範囲の超過(衝突時の最大)",
+      "value": "0.966 mm",
+      "criterion": "< 6 mm(可動幅の 2 %)",
+      "pass": true
+    }
+  ],
+  "figures": [
+    {
+      "file": "frames.png",
+      "caption": "コマ送り(左上から右へ t = 0.00, 0.20, 0.40, 0.59, 0.79, 0.99 s)"
+    },
+    {
+      "file": "motion.png",
+      "caption": "重心高さとエネルギーの時間変化(破線は最初の接触)"
+    },
+    {
+      "file": "joints.png",
+      "caption": "ジョイント値の時間変化"
+    }
+  ],
+  "warnings": [
+    "ジョイント 'slide' が可動範囲 [-300, 0] mm の端に当たりました(最初は t = 0.248 s)。それ以降の動きはストッパーでの跳ね返りを含むので、自由振動の周期は報告していません。ストッパーの跳ね返り方は現実の部品とは一致しません"
+  ],
+  "notes": [],
+  "checks": [
+    {
+      "formula": "free_fall",
+      "quantity": "first_joint_limit_time",
+      "simulated": 0.2480000000000002,
+      "analytic": 0.24735192091163494,
+      "rel_error": 0.002620068952675641,
+      "tol": 0.02,
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "seconds": 1.4
+}

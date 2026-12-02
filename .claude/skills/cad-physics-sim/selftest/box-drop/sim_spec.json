@@ -1,0 +1,40 @@
+{
+  "name": "box-drop",
+  "title": "アルミ箱の落下",
+  "question": "60×40×30 mm のアルミの箱を、底面が床から 500 mm の高さから静かに落とすと、何秒後に着地し、どう落ち着くか。",
+  "backend": "rigid",
+  "model": {
+    "file": "box.urdf"
+  },
+  "free_bodies": [
+    "Crate"
+  ],
+  "ground": {
+    "z_mm": 0,
+    "friction": 0.6
+  },
+  "time": {
+    "duration": 1.2,
+    "dt": 0.0005
+  },
+  "record": {
+    "video": false
+  },
+  "assumptions": [
+    "箱と床は剛体、空気抵抗なし",
+    "摩擦係数 0.6(代表値)",
+    "接触は MuJoCo の既定の柔らかい拘束(反発はほぼ無し)"
+  ],
+  "checks": [
+    {
+      "formula": "free_fall",
+      "params": {
+        "h": 0.5
+      },
+      "compare": {
+        "first_contact_time": "time"
+      },
+      "tol": 0.01
+    }
+  ]
+}

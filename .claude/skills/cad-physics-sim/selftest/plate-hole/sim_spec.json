@@ -1,0 +1,58 @@
+{
+  "name": "plate-hole",
+  "title": "穴あき板の引張(応力集中)",
+  "backend": "fem",
+  "analysis": "static",
+  "geometry": {
+    "file": "plate.step",
+    "expected_volume_mm3": 23607.3
+  },
+  "material": "Aluminum",
+  "mesh": {
+    "size_mm": 4
+  },
+  "bcs": [
+    {
+      "type": "fixed",
+      "faces": {
+        "point": [
+          0,
+          20,
+          2.5
+        ]
+      },
+      "label": "固定端"
+    },
+    {
+      "type": "force",
+      "faces": {
+        "point": [
+          120,
+          20,
+          2.5
+        ]
+      },
+      "value": [
+        500,
+        0,
+        0
+      ],
+      "label": "引張 500 N"
+    }
+  ],
+  "checks": [
+    {
+      "formula": "plate_hole_tension",
+      "params": {
+        "F": 500,
+        "W": 0.04,
+        "t": 0.005,
+        "d": 0.01
+      },
+      "compare": {
+        "max_von_mises": "stress_max"
+      },
+      "tol": 0.03
+    }
+  ]
+}

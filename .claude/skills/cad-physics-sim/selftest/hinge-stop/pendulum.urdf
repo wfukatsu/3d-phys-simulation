@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- Exported by SolidCraft; units: m, kg, rad -->
+<robot name="pendulum">
+  <link name="base_link">
+  </link>
+  <link name="Frame">
+    <inertial>
+      <origin xyz="9.734961807865817e-18 0.02000000000000006 0.30000000000000127" rpy="0 0 0"/>
+      <mass value="0.14129999999999956"/>
+      <inertia ixx="1.5307499999917494e-5" ixy="8.89109893857199e-21" ixz="1.403346686856838e-19" iyy="2.119499999991763e-5" iyz="2.690404653549194e-18" izz="1.5307499999999826e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="pendulum-Frame.stl"/></geometry>
+      <material name="Frame_color"><color rgba="0.6196078658103943 0.6431372761726379 0.6745098233222961 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="pendulum-Frame.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Arm">
+    <inertial>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
+      <mass value="0.157"/>
+      <inertia ixx="2.6166666666666855e-6" ixy="1.3707904145121572e-20" ixz="1.3936369214206933e-20" iyy="5.246416666666654e-4" iyz="1.7848833522293715e-24" izz="5.246416666666654e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.3 0 0" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="pendulum-Arm.stl"/></geometry>
+      <material name="Arm_color"><color rgba="0.6196078658103943 0.6431372761726379 0.6745098233222961 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.3 0 0" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="pendulum-Arm.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="Frame_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="Frame"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="hinge" type="revolute">
+    <parent link="Frame"/>
+    <child link="Arm"/>
+    <origin xyz="0 0 0.3" rpy="0 1.5707963267948966 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.5235987755982988" upper="0.08726646259971647" effort="1000" velocity="10"/>
+  </joint>
+</robot>

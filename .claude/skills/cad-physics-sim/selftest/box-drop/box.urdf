@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Exported by SolidCraft; units: m, kg, rad -->
+<robot name="box">
+  <link name="base_link">
+  </link>
+  <link name="Crate">
+    <inertial>
+      <origin xyz="2.155839293091392e-18 -3.3684988954553e-20 0.5150000000000027" rpy="0 0 0"/>
+      <mass value="0.1943999999999994"/>
+      <inertia ixx="4.0499999999433574e-5" ixy="4.9505615606904026e-21" ixz="1.5548430383205522e-19" iyy="7.289999999943362e-5" iyz="5.446272552944718e-20" izz="8.424000000000017e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="box-Crate.stl"/></geometry>
+      <material name="Crate_color"><color rgba="0.800000011920929 0.8156862854957581 0.8392156958580017 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="box-Crate.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="Crate_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="Crate"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+</robot>

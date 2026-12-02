@@ -1,0 +1,17 @@
+{
+  "_note": "Nominal room-temperature handbook values for first estimates, SI units. They vary with alloy, temper, moisture and print orientation. For a real design decision replace them with the supplier's data sheet and say so in the report. E: Young's modulus [Pa], nu: Poisson ratio, rho: density [kg/m3], k: thermal conductivity [W/m/K], cp: specific heat [J/kg/K], alpha: linear expansion [1/K], yield: yield strength [Pa] (polymers: tensile strength at yield).",
+  "materials": {
+    "Steel": {"E": 2.05e11, "nu": 0.29, "rho": 7850, "k": 50, "cp": 480, "alpha": 1.2e-5, "yield": 2.5e8},
+    "Stainless Steel": {"E": 1.93e11, "nu": 0.29, "rho": 8000, "k": 16, "cp": 500, "alpha": 1.7e-5, "yield": 2.1e8},
+    "Aluminum": {"E": 6.9e10, "nu": 0.33, "rho": 2700, "k": 167, "cp": 900, "alpha": 2.4e-5, "yield": 2.7e8},
+    "Titanium": {"E": 1.14e11, "nu": 0.34, "rho": 4430, "k": 6.7, "cp": 530, "alpha": 8.6e-6, "yield": 8.8e8},
+    "Copper": {"E": 1.17e11, "nu": 0.34, "rho": 8960, "k": 390, "cp": 385, "alpha": 1.7e-5, "yield": 7.0e7},
+    "Brass": {"E": 1.0e11, "nu": 0.34, "rho": 8500, "k": 115, "cp": 380, "alpha": 2.0e-5, "yield": 2.0e8},
+    "ABS Plastic": {"E": 2.2e9, "nu": 0.35, "rho": 1050, "k": 0.17, "cp": 1400, "alpha": 9.0e-5, "yield": 4.0e7},
+    "PLA": {"E": 3.5e9, "nu": 0.36, "rho": 1240, "k": 0.13, "cp": 1800, "alpha": 6.8e-5, "yield": 5.0e7},
+    "Nylon": {"E": 2.8e9, "nu": 0.39, "rho": 1140, "k": 0.25, "cp": 1700, "alpha": 8.0e-5, "yield": 7.0e7},
+    "Polycarbonate": {"E": 2.4e9, "nu": 0.37, "rho": 1200, "k": 0.2, "cp": 1200, "alpha": 6.5e-5, "yield": 6.0e7},
+    "Glass": {"E": 7.0e10, "nu": 0.22, "rho": 2500, "k": 1.0, "cp": 840, "alpha": 9.0e-6, "yield": null},
+    "Concrete": {"E": 3.0e10, "nu": 0.2, "rho": 2400, "k": 1.7, "cp": 880, "alpha": 1.0e-5, "yield": null}
+  }
+}

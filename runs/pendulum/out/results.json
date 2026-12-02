@@ -1,0 +1,96 @@
+{
+  "results": {
+    "analysis": "rigid",
+    "bodies": [
+      "Arm"
+    ],
+    "mass": {
+      "Arm": 0.157
+    },
+    "duration": 3.0,
+    "dt": 0.0005,
+    "first_contact_time": null,
+    "first_joint_limit_time": null,
+    "max_penetration": 0.0,
+    "rest_penetration": 0.0,
+    "smallest_part_size": 0.009999999776482582,
+    "contact_solref": [
+      0.002,
+      1.0
+    ],
+    "max_speed": 0.14944530943616782,
+    "at_rest": false,
+    "final_speed": 0.0760049093026124,
+    "final_angular_speed": 0.7600490930261238,
+    "final_com": {
+      "Arm": [
+        -0.01586379135070265,
+        2.2204460492503132e-17,
+        0.20126631717604485
+      ]
+    },
+    "energy_drift_before_contact": 1.616060101984946e-05,
+    "warnings": [],
+    "final_z_Arm": 0.20126631717604485,
+    "joint_final_hinge": 0.15900460794163718,
+    "joint_period_hinge": 0.734261524117103,
+    "joints": {
+      "hinge": {
+        "final": 0.15900460794163718,
+        "min": -0.1744371783467148,
+        "max": 0.17453307547872535,
+        "unit": "rad"
+      }
+    },
+    "video": "motion.mp4"
+  },
+  "verification": [
+    {
+      "name": "接触・ストッパー前のエネルギー保存(数値積分の誤差)",
+      "value": "1.6e-05",
+      "criterion": "< 1e-2",
+      "pass": true
+    },
+    {
+      "name": "終了時のめり込み",
+      "value": "0.000 mm",
+      "criterion": "< 0.1 mm",
+      "pass": true
+    },
+    {
+      "name": "衝突時の最大めり込み(最小部品寸法比)",
+      "value": "0.00 mm = 0.0 %",
+      "criterion": "< 10 %",
+      "pass": true
+    }
+  ],
+  "figures": [
+    {
+      "file": "frames.png",
+      "caption": "コマ送り(左上から右へ t = 0.00, 0.59, 1.19, 1.78, 2.38, 2.99 s)"
+    },
+    {
+      "file": "motion.png",
+      "caption": "重心高さとエネルギーの時間変化(破線は最初の接触)"
+    },
+    {
+      "file": "joints.png",
+      "caption": "ジョイント値の時間変化"
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "checks": [
+    {
+      "formula": "physical_pendulum",
+      "quantity": "joint_period_hinge",
+      "simulated": 0.734261524117103,
+      "analytic": 0.7328659994257817,
+      "rel_error": 0.0019042017127479545,
+      "tol": 0.01,
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "seconds": 1.0
+}

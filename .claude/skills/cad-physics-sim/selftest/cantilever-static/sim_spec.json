@@ -1,0 +1,67 @@
+{
+  "name": "cantilever-static",
+  "title": "鋼製片持ち梁の先端荷重",
+  "question": "200×20×10 mm の鋼の梁を片端固定し、先端に 100 N を下向きにかけたとき、たわみと応力はいくらか。降伏に対する余裕はあるか。",
+  "backend": "fem",
+  "analysis": "static",
+  "geometry": {
+    "file": "beam.step",
+    "expected_volume_mm3": 40000
+  },
+  "material": "Steel",
+  "mesh": {
+    "size_mm": 3.0
+  },
+  "bcs": [
+    {
+      "type": "fixed",
+      "faces": {
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      "label": "固定端 (x=0)"
+    },
+    {
+      "type": "force",
+      "faces": {
+        "point": [
+          200,
+          0,
+          0
+        ]
+      },
+      "value": [
+        0,
+        0,
+        -100
+      ],
+      "label": "先端荷重 100 N (-Z)"
+    }
+  ],
+  "assumptions": [
+    "材料は線形弾性・等方、物性は代表値(E=205 GPa, ν=0.29)",
+    "固定端は完全拘束(実際のボルト締結やクランプの柔らかさは無視)",
+    "荷重は先端面に一様分布、自重は無視",
+    "微小変形"
+  ],
+  "checks": [
+    {
+      "formula": "cantilever_tip_load",
+      "params": {
+        "P": 100,
+        "L": 0.2,
+        "E": 205000000000.0,
+        "b": 0.02,
+        "h": 0.01,
+        "nu": 0.29
+      },
+      "compare": {
+        "max_displacement": "deflection"
+      },
+      "tol": 0.03
+    }
+  ]
+}

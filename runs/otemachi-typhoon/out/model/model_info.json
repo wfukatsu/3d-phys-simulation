@@ -1,0 +1,21 @@
+{
+ "file": "otemachi.glb",
+ "units": "m",
+ "up": "Y",
+ "x": "east",
+ "-z": "north",
+ "origin_latlon": [
+  35.6862,
+  139.765
+ ],
+ "extent_east_north_m": [
+  -750.0,
+  750.0,
+  -900.0,
+  900.0
+ ],
+ "buildings": 2654,
+ "triangles": 777667,
+ "source": "国土交通省 Project PLATEAU 千代田区 2025 年度 CityGML (LOD2)",
+ "ground": "flat at y = 0; each building lowered so its base sits on it"
+}

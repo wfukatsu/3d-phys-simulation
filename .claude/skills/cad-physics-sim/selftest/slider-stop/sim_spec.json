@@ -1,0 +1,29 @@
+{
+  "name": "slider-stop",
+  "title": "直動ジョイントの下端ストッパー",
+  "question": "縦のレールに沿って動くキャリッジが 300 mm 落ちて下端のストッパーで止まるまでの時間。",
+  "backend": "rigid",
+  "model": {
+    "file": "slider.urdf"
+  },
+  "ground": false,
+  "time": {
+    "duration": 1.0,
+    "dt": 0.0005
+  },
+  "record": {
+    "video": false
+  },
+  "checks": [
+    {
+      "formula": "free_fall",
+      "params": {
+        "h": 0.3
+      },
+      "compare": {
+        "first_joint_limit_time": "time"
+      },
+      "tol": 0.02
+    }
+  ]
+}

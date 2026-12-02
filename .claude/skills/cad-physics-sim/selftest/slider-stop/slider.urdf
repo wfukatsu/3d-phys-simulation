@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- Exported by SolidCraft; units: m, kg, rad -->
+<robot name="slider">
+  <link name="base_link">
+  </link>
+  <link name="Rail">
+    <inertial>
+      <origin xyz="0 0.04000000000000001 0.20000000000000004" rpy="0 0 0"/>
+      <mass value="0.432"/>
+      <inertia ixx="0.005774399999999998" ixy="-2.828892320394516e-21" ixz="-7.795169949531554e-20" iyy="0.005774399999999998" iyz="1.2874603271484374e-18" izz="2.879999999999957e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="slider-Rail.stl"/></geometry>
+      <material name="Rail_color"><color rgba="0.800000011920929 0.8156862854957581 0.8392156958580017 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="slider-Rail.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Carriage">
+    <inertial>
+      <origin xyz="-7.073847680456122e-19 0 3.979039320256561e-16" rpy="0 0 0"/>
+      <mass value="0.19439999999999966"/>
+      <inertia ixx="7.290000000001034e-5" ixy="4.596950020641088e-21" ixz="2.2061431081965505e-20" iyy="4.050000000001027e-5" iyz="-1.0058283805847167e-20" izz="8.423999999999999e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.315" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="slider-Carriage.stl"/></geometry>
+      <material name="Carriage_color"><color rgba="0.800000011920929 0.8156862854957581 0.8392156958580017 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.315" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="slider-Carriage.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="Rail_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="Rail"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="slide" type="prismatic">
+    <parent link="Rail"/>
+    <child link="Carriage"/>
+    <origin xyz="0 0 0.315" rpy="0 0 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.3" upper="0" effort="1000" velocity="10"/>
+  </joint>
+</robot>

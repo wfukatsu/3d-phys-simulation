@@ -1,0 +1,64 @@
+{
+  "name": "cantilever-modal",
+  "title": "片持ち梁の固有振動",
+  "backend": "fem",
+  "analysis": "modal",
+  "geometry": {
+    "file": "beam.step",
+    "expected_volume_mm3": 40000
+  },
+  "material": "Steel",
+  "mesh": {
+    "size_mm": 3.0
+  },
+  "bcs": [
+    {
+      "type": "fixed",
+      "faces": {
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      "label": "固定端"
+    }
+  ],
+  "modal": {
+    "modes": 4
+  },
+  "checks": [
+    {
+      "formula": "beam_frequency",
+      "params": {
+        "E": 205000000000.0,
+        "rho": 7850,
+        "L": 0.2,
+        "b": 0.02,
+        "h": 0.01,
+        "support": "cantilever",
+        "mode": 1
+      },
+      "compare": {
+        "frequency_1": "frequency"
+      },
+      "tol": 0.02
+    },
+    {
+      "formula": "beam_frequency",
+      "params": {
+        "E": 205000000000.0,
+        "rho": 7850,
+        "L": 0.2,
+        "b": 0.01,
+        "h": 0.02,
+        "support": "cantilever",
+        "mode": 1
+      },
+      "compare": {
+        "frequency_2": "frequency"
+      },
+      "tol": 0.03
+    }
+  ]
+}

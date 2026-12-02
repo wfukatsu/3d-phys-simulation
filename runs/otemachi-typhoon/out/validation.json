@@ -1,0 +1,39 @@
+{
+ "checks": [
+  {
+   "name": "せん断波の減衰(厳密解)",
+   "quantity": "減衰率 [1/step]",
+   "simulated": 4.8164390434310765e-05,
+   "reference": 4.8191427739694135e-05,
+   "rel_error": 0.0005610397253513967,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "name": "角柱まわりの流れ Re=22,000(風洞実験)",
+   "quantity": "抗力係数 Cd",
+   "simulated": 2.016241373180808,
+   "reference": 2.1,
+   "rel_error": 0.03988506039009148,
+   "tol": 0.15,
+   "note": "閉塞率 7% の補正なし。Cl の実効値 1.85",
+   "pass": true
+  },
+  {
+   "name": "角柱まわりの流れ Re=22,000(風洞実験)",
+   "quantity": "ストローハル数 St",
+   "simulated": 0.16250033854237197,
+   "reference": 0.13,
+   "rel_error": 0.2500026041720921,
+   "tol": 0.15,
+   "note": "周波数分解能 ±0.003",
+   "pass": false
+  }
+ ],
+ "performance": {
+  "mlups": 391.9811137674858,
+  "cells": 1008000,
+  "mean_density": 1.0002503395080566,
+  "max_speed_lattice": 0.10186534374952316
+ }
+}

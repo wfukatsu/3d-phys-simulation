@@ -1,0 +1,59 @@
+{
+  "name": "beam-stretch",
+  "title": "棒の強制変位による引張",
+  "backend": "fem",
+  "analysis": "static",
+  "geometry": {
+    "file": "beam.step",
+    "expected_volume_mm3": 40000
+  },
+  "material": "Steel",
+  "mesh": {
+    "size_mm": 4
+  },
+  "bcs": [
+    {
+      "type": "fixed",
+      "faces": {
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      "label": "固定端"
+    },
+    {
+      "type": "displacement",
+      "faces": {
+        "point": [
+          200,
+          0,
+          0
+        ]
+      },
+      "value": [
+        0.0001,
+        null,
+        null
+      ],
+      "label": "先端を 0.1 mm 引く"
+    }
+  ],
+  "checks": [
+    {
+      "formula": "axial_bar",
+      "params": {
+        "F": 20500,
+        "L": 0.2,
+        "E": 205000000000.0,
+        "A": 0.0002
+      },
+      "compare": {
+        "max_displacement": "elongation",
+        "p99_von_mises": "stress"
+      },
+      "tol": 0.05
+    }
+  ]
+}

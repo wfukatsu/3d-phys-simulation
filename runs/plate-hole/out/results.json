@@ -1,0 +1,195 @@
+{
+  "mesh": {
+    "step": "plate.step",
+    "size_mm": 2.500000100000001,
+    "elements_per_circle": 32,
+    "nodes": 4050,
+    "tets": 14551,
+    "bodies": 1,
+    "cad_volume_mm3": 23607.30091830127,
+    "mesh_volume_mm3": 23609.16501425848,
+    "bbox_mm": [
+      [
+        -1e-07,
+        -1e-07,
+        -1.0000000088817842e-07
+      ],
+      [
+        120.0000001,
+        40.0000001,
+        5.000000100000001
+      ]
+    ],
+    "quality_min": 0.4245483584339074,
+    "quality_mean": 0.8424859216411619,
+    "faces": [
+      {
+        "bc": 0,
+        "type": "fixed",
+        "faces": [
+          3
+        ],
+        "area_mm2": 199.99999999999997,
+        "centres_mm": [
+          [
+            0.0,
+            20.0,
+            2.5
+          ]
+        ]
+      },
+      {
+        "bc": 1,
+        "type": "force",
+        "faces": [
+          5
+        ],
+        "area_mm2": 199.99999999999997,
+        "centres_mm": [
+          [
+            120.0,
+            20.0,
+            2.5
+          ]
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "material": {
+    "name": "Aluminum",
+    "E": 69000000000.0,
+    "nu": 0.33,
+    "rho": 2700,
+    "k": 167,
+    "cp": 900,
+    "alpha": 2.4e-05,
+    "yield": 270000000.0
+  },
+  "results": {
+    "analysis": "static",
+    "dofs": 77034,
+    "max_displacement": 4.556937434930824e-06,
+    "max_displacement_at_mm": [
+      120.0,
+      40.0,
+      5.0
+    ],
+    "max_displacement_vector": [
+      4.550550306117205e-06,
+      -2.3892979433697684e-07,
+      -3.291277485454367e-08
+    ],
+    "max_von_mises": 8112835.470412292,
+    "max_von_mises_at_mm": [
+      59.90064969387371,
+      25.03185971887878,
+      1.4583701886992673
+    ],
+    "p99_von_mises": 3828372.721606151,
+    "strain_energy": 0.0011373698326126403,
+    "applied_force": [
+      500.0,
+      0.0,
+      0.0
+    ],
+    "reaction_force": [
+      -500.0000000007964,
+      1.305178187749334e-10,
+      2.2854607095723622e-11
+    ],
+    "equilibrium_error": 1.614648497328858e-12,
+    "loads": [
+      {
+        "bc": 1,
+        "type": "force",
+        "total_N": [
+          500.0,
+          0.0,
+          0.0
+        ],
+        "area_m2": 0.00020000000000000036
+      }
+    ],
+    "yield_strength": 270000000.0,
+    "safety_factor_p99": 70.52604843729127,
+    "safety_factor_peak": 33.28059603632991
+  },
+  "verification": [
+    {
+      "name": "メッシュ体積と CAD 体積の差",
+      "value": "0.008 %",
+      "criterion": "< 2 %",
+      "pass": true
+    },
+    {
+      "name": "メッシュ最低品質 (SICN)",
+      "value": "0.42",
+      "criterion": "> 0.05",
+      "pass": true
+    },
+    {
+      "name": "連立方程式の残差(荷重と反力の釣り合い)",
+      "value": "1.6e-12",
+      "criterion": "< 1e-6",
+      "pass": true
+    },
+    {
+      "name": "メッシュ収束(max_displacement、寸法 1/1.5 での最大変化)",
+      "value": "0.02 %",
+      "criterion": "< 2 %",
+      "pass": true
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    "ピーク応力は細かいメッシュでも -0.3 % しか変わりません(位置 [60.0, 25.0, 2.8] mm)。実在の応力集中とみなせます。評価には細かいメッシュの値 8.091 MPa を使い、数値誤差として数 % を見込んでください"
+  ],
+  "convergence": {
+    "quantity": "max_displacement",
+    "base": 4.556937434930824e-06,
+    "refined": 4.557944146790654e-06,
+    "rel_change": 0.0002208697227101235,
+    "compared": [
+      "max_displacement"
+    ],
+    "refined_size_mm": 1.666666733333334,
+    "refined_tets": 43208,
+    "refined_elements_per_circle": 48,
+    "peak_stress_base": 8112835.470412292,
+    "peak_stress_refined": 8090514.789200633,
+    "peak_stress_rel_change": -0.0027588703306559437
+  },
+  "figures": [
+    {
+      "file": "stress.png",
+      "caption": "ミーゼス応力(変形を 2.22e+03 倍に拡大、灰色線は変形前)"
+    },
+    {
+      "file": "displacement.png",
+      "caption": "変位の大きさ(変形を 2.22e+03 倍に拡大)"
+    }
+  ],
+  "checks": [
+    {
+      "formula": "axial_bar",
+      "quantity": "max_displacement",
+      "simulated": 4.556937434930824e-06,
+      "analytic": 4.347826086956521e-06,
+      "rel_error": 0.04809561003408971,
+      "tol": 0.1,
+      "pass": true
+    },
+    {
+      "formula": "plate_hole_tension",
+      "quantity": "max_von_mises",
+      "simulated": 8112835.470412292,
+      "analytic": 8072916.666666667,
+      "rel_error": 0.004944780851070919,
+      "tol": 0.08,
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "seconds": 31.1
+}

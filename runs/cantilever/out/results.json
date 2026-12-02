@@ -1,0 +1,186 @@
+{
+  "mesh": {
+    "step": "beam.step",
+    "size_mm": 3.0,
+    "elements_per_circle": 32,
+    "nodes": 2382,
+    "tets": 8609,
+    "bodies": 1,
+    "cad_volume_mm3": 39999.99999999999,
+    "mesh_volume_mm3": 40000.00000000001,
+    "bbox_mm": [
+      [
+        -1e-07,
+        -10.0000001,
+        -5.0000001
+      ],
+      [
+        200.0000001,
+        10.0000001,
+        5.0000001
+      ]
+    ],
+    "quality_min": 0.47265979260305147,
+    "quality_mean": 0.8456652445524214,
+    "faces": [
+      {
+        "bc": 0,
+        "type": "fixed",
+        "faces": [
+          3
+        ],
+        "area_mm2": 199.99999999999997,
+        "centres_mm": [
+          [
+            0.0,
+            1.387778780781446e-17,
+            6.66133814775094e-17
+          ]
+        ]
+      },
+      {
+        "bc": 1,
+        "type": "force",
+        "faces": [
+          5
+        ],
+        "area_mm2": 199.99999999999997,
+        "centres_mm": [
+          [
+            200.0,
+            -1.387778780781446e-17,
+            6.66133814775094e-17
+          ]
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "material": {
+    "name": "Steel",
+    "E": 205000000000.0,
+    "nu": 0.29,
+    "rho": 7850,
+    "k": 50,
+    "cp": 480,
+    "alpha": 1.2e-05,
+    "yield": 250000000.0
+  },
+  "results": {
+    "analysis": "static",
+    "dofs": 45210,
+    "max_displacement": 0.0007775143982404091,
+    "max_displacement_at_mm": [
+      200.0,
+      1.4285714285713986,
+      -5.0
+    ],
+    "max_displacement_vector": [
+      -2.9152672626194226e-05,
+      5.19238769746195e-09,
+      -0.0007769676705776981
+    ],
+    "max_von_mises": 63159253.25767775,
+    "max_von_mises_at_mm": [
+      0.4608682315444109,
+      9.755607859228734,
+      -4.909845946560621
+    ],
+    "p99_von_mises": 53633741.71907432,
+    "strain_energy": 0.038847702863098146,
+    "applied_force": [
+      0.0,
+      0.0,
+      -100.0
+    ],
+    "reaction_force": [
+      -3.731429387698881e-09,
+      -2.398898857336462e-10,
+      100.00000000890066
+    ],
+    "equilibrium_error": 9.654159385363208e-11,
+    "loads": [
+      {
+        "bc": 1,
+        "type": "force",
+        "total_N": [
+          0.0,
+          0.0,
+          -100.0
+        ],
+        "area_m2": 0.00020000000000000042
+      }
+    ],
+    "yield_strength": 250000000.0,
+    "safety_factor_p99": 4.661244805731873,
+    "safety_factor_peak": 3.9582481917581815
+  },
+  "verification": [
+    {
+      "name": "メッシュ体積と CAD 体積の差",
+      "value": "0.000 %",
+      "criterion": "< 2 %",
+      "pass": true
+    },
+    {
+      "name": "メッシュ最低品質 (SICN)",
+      "value": "0.47",
+      "criterion": "> 0.05",
+      "pass": true
+    },
+    {
+      "name": "連立方程式の残差(荷重と反力の釣り合い)",
+      "value": "9.7e-11",
+      "criterion": "< 1e-6",
+      "pass": true
+    },
+    {
+      "name": "メッシュ収束(max_displacement、寸法 1/1.5 での最大変化)",
+      "value": "0.01 %",
+      "criterion": "< 2 %",
+      "pass": true
+    }
+  ],
+  "warnings": [
+    "ピーク応力が細かいメッシュで +7.7 % 変わりました(位置 [0.3, 9.8, 4.9] mm、63.16 → 68.46 MPa)。固定面の縁や鋭い入隅なら特異点で、細かくするほど上がり続けます(99 パーセンタイルで判断するか、フィレットを付ける)。穴や R の縁なら解像不足なので mesh.size_mm を下げるか mesh.elements_per_circle を上げて再実行してください"
+  ],
+  "notes": [],
+  "convergence": {
+    "quantity": "max_displacement",
+    "base": 0.0007775143982404091,
+    "refined": 0.0007776265426361749,
+    "rel_change": 0.00014421369335685,
+    "compared": [
+      "max_displacement"
+    ],
+    "refined_size_mm": 2.0,
+    "refined_tets": 24502,
+    "refined_elements_per_circle": 48,
+    "peak_stress_base": 63159253.25767775,
+    "peak_stress_refined": 68456460.52886796,
+    "peak_stress_rel_change": 0.07738067715254411
+  },
+  "figures": [
+    {
+      "file": "stress.png",
+      "caption": "ミーゼス応力(変形を 20.7 倍に拡大、灰色線は変形前)"
+    },
+    {
+      "file": "displacement.png",
+      "caption": "変位の大きさ(変形を 20.7 倍に拡大)"
+    }
+  ],
+  "checks": [
+    {
+      "formula": "cantilever_tip_load",
+      "quantity": "max_displacement",
+      "simulated": 0.0007775143982404091,
+      "analytic": 0.0007819980487804878,
+      "rel_error": 0.00573358277181242,
+      "tol": 0.03,
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "seconds": 28.5
+}

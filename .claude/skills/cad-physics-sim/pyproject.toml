@@ -1,0 +1,21 @@
+[project]
+name = "cad-physics-sim"
+version = "0.1.0"
+description = "Solver scripts for the cad-physics-sim skill: SolidCraft CAD -> mesh -> FEM / rigid-body simulation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "gmsh",
+    "meshio",
+    "scikit-fem",
+    "pyvista",
+    "mujoco",
+    "imageio",
+    "imageio-ffmpeg",
+    "pyamg>=5.4.1",
+]
+
+[tool.uv]
+package = false

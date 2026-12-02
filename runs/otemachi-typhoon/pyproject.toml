@@ -1,0 +1,12 @@
+[project]
+name = "otemachi-typhoon"
+version = "0.1.0"
+description = "Otemachi city model (PLATEAU) + typhoon wind simulation (lattice Boltzmann) + video"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy", "scipy", "lxml", "pyproj", "mapbox-earcut", "trimesh", "pillow",
+    "pyvista", "imageio", "imageio-ffmpeg", "matplotlib", "taichi",
+]
+
+[tool.uv]
+package = false

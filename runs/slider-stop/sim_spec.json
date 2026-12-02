@@ -1,0 +1,30 @@
+{
+  "name": "slider-stop",
+  "title": "直動ジョイントの下端ストッパー",
+  "question": "縦のレールに沿って動くアルミのキャリッジ(60×40×30 mm)を 300 mm の高さから放すと、何秒後に下端のストッパーに当たり、そこで止まるか。",
+  "backend": "rigid",
+  "model": {
+    "file": "slider.urdf"
+  },
+  "ground": false,
+  "time": {
+    "duration": 1.0,
+    "dt": 0.0005
+  },
+  "assumptions": [
+    "レールとキャリッジの摩擦なし、空気抵抗なし",
+    "ストッパーは硬い拘束(跳ね返りは現実と一致しない)"
+  ],
+  "checks": [
+    {
+      "formula": "free_fall",
+      "params": {
+        "h": 0.3
+      },
+      "compare": {
+        "first_joint_limit_time": "time"
+      },
+      "tol": 0.02
+    }
+  ]
+}

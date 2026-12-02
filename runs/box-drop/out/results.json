@@ -1,0 +1,83 @@
+{
+  "results": {
+    "analysis": "rigid",
+    "bodies": [
+      "Crate"
+    ],
+    "mass": {
+      "Crate": 0.1943999999999994
+    },
+    "duration": 1.2,
+    "dt": 0.0005,
+    "first_contact_time": 0.32000000000000023,
+    "first_joint_limit_time": null,
+    "max_penetration": 0.0021579082493838383,
+    "rest_penetration": 2.6748180365597507e-07,
+    "smallest_part_size": 0.02999997138977063,
+    "contact_solref": [
+      0.002,
+      1.0
+    ],
+    "max_speed": 3.13322467499996,
+    "at_rest": true,
+    "final_speed": 4.415866998864962e-14,
+    "final_angular_speed": 7.7754851727877e-19,
+    "final_com": {
+      "Crate": [
+        -8.937926709130341e-20,
+        -2.387936844669294e-18,
+        0.01499971821308177
+      ]
+    },
+    "energy_drift_before_contact": 0.0014900395388510272,
+    "warnings": [],
+    "final_z_Crate": 0.01499971821308177,
+    "joints": {},
+    "video": "motion.mp4"
+  },
+  "verification": [
+    {
+      "name": "接触・ストッパー前のエネルギー保存(数値積分の誤差)",
+      "value": "1.5e-03",
+      "criterion": "< 1e-2",
+      "pass": true
+    },
+    {
+      "name": "終了時のめり込み",
+      "value": "0.000 mm",
+      "criterion": "< 0.1 mm",
+      "pass": true
+    },
+    {
+      "name": "衝突時の最大めり込み(最小部品寸法比)",
+      "value": "2.16 mm = 7.2 %",
+      "criterion": "< 10 %",
+      "pass": true
+    }
+  ],
+  "figures": [
+    {
+      "file": "frames.png",
+      "caption": "コマ送り(左上から右へ t = 0.00, 0.23, 0.46, 0.71, 0.94, 1.19 s)"
+    },
+    {
+      "file": "motion.png",
+      "caption": "重心高さとエネルギーの時間変化(破線は最初の接触)"
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "checks": [
+    {
+      "formula": "free_fall",
+      "quantity": "first_contact_time",
+      "simulated": 0.32000000000000023,
+      "analytic": 0.3193299567810587,
+      "rel_error": 0.002098278613430999,
+      "tol": 0.01,
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "seconds": 1.2
+}

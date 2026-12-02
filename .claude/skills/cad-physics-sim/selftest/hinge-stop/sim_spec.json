@@ -1,0 +1,36 @@
+{
+  "name": "hinge-stop",
+  "title": "ストッパーつき振り子",
+  "question": "−10° から放した棒振り子が、+5° のストッパーにいつ当たり、そこで止まるか。",
+  "backend": "rigid",
+  "model": {
+    "file": "pendulum.urdf"
+  },
+  "ground": false,
+  "initial": {
+    "joints_deg": {
+      "hinge": -10
+    }
+  },
+  "time": {
+    "duration": 1.0,
+    "dt": 0.0005
+  },
+  "record": {
+    "video": false
+  },
+  "checks": [
+    {
+      "formula": "harmonic_time_to",
+      "params": {
+        "period": 0.732866,
+        "start": -10,
+        "target": 5
+      },
+      "compare": {
+        "first_joint_limit_time": "time"
+      },
+      "tol": 0.02
+    }
+  ]
+}

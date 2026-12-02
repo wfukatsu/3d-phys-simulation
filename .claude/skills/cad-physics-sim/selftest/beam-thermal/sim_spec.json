@@ -1,0 +1,62 @@
+{
+  "name": "beam-thermal",
+  "title": "棒の熱伝導と対流",
+  "backend": "fem",
+  "analysis": "thermal",
+  "geometry": {
+    "file": "beam.step",
+    "expected_volume_mm3": 40000
+  },
+  "material": "Steel",
+  "mesh": {
+    "size_mm": 3.0
+  },
+  "bcs": [
+    {
+      "type": "temperature",
+      "faces": {
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      "value": 100,
+      "label": "加熱端 100 ℃"
+    },
+    {
+      "type": "convection",
+      "faces": {
+        "point": [
+          200,
+          0,
+          0
+        ]
+      },
+      "h": 500,
+      "T_inf": 20,
+      "label": "先端の対流冷却"
+    }
+  ],
+  "assumptions": [
+    "側面は断熱"
+  ],
+  "checks": [
+    {
+      "formula": "slab_conduction_convection",
+      "params": {
+        "k": 50,
+        "L": 0.2,
+        "A": 0.0002,
+        "T_hot": 100,
+        "T_inf": 20,
+        "h_conv": 500
+      },
+      "compare": {
+        "heat_through": "heat_rate",
+        "min_temperature": "surface_temperature"
+      },
+      "tol": 0.01
+    }
+  ]
+}
