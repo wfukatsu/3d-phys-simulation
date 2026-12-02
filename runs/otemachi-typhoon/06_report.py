@@ -55,6 +55,7 @@ def write_report(r):
     L = ["# 大手町を吹き抜ける台風の風: 計算結果", "",
          "## 結論", ""]
     L += [f"- {s}" for s in r["summary_lines"]]
+    L += ["", "動画: https://youtu.be/-r75kP89ql4"]
     L += ["", "## 想定", "",
           f"- 風: {sc['label']}。基準風速 V0 = {sc['V0']:.0f} m/s、地表面粗度区分 {sc['terrain']}"
           f"(べき指数 {sc['alpha']}、上空風高度 {sc['ZG']:.0f} m)。風向は南で一定。",

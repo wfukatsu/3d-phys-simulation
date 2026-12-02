@@ -5,13 +5,16 @@
 1. **`cad-physics-sim` スキル**: SolidCraft で作った部品を、構造解析(FEM)と剛体シミュレーションにかけ、解析解と照合したレポートを出す Claude Code スキル。
 2. **大手町の台風シミュレーション**: 実在の街並みの 3D モデルを作り、台風の風がビルの間をどう抜けるかを流体計算して動画にした事例。
 
-![ビル群を抜ける風](docs/images/typhoon_overview.jpg)
+[![ビル群を抜ける風](docs/images/typhoon_overview.jpg)](https://youtu.be/-r75kP89ql4)
+
+画像をクリックすると YouTube の動画が開きます。
 
 ## 大手町を吹き抜ける台風の風
 
 | | |
 |---|---|
-| 動画(66 秒) | [リリースの otemachi_typhoon.mp4](https://github.com/wfukatsu/3d-phys-simulation/releases/latest) |
+| 動画(YouTube、66 秒) | https://youtu.be/-r75kP89ql4 |
+| 動画(高画質の元ファイル) | [リリースの otemachi_typhoon.mp4](https://github.com/wfukatsu/3d-phys-simulation/releases/latest) |
 | 3D モデル(glb、テクスチャ付き) | [リリースの otemachi.glb](https://github.com/wfukatsu/3d-phys-simulation/releases/latest) |
 | 計算結果のレポート | [runs/otemachi-typhoon/out/report.md](runs/otemachi-typhoon/out/report.md) |
 | 数値(JSON) | [runs/otemachi-typhoon/out/results.json](runs/otemachi-typhoon/out/results.json) |
